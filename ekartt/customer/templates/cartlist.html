@@ -1,0 +1,54 @@
+{% extends 'navbar.html' %}
+{% block nav %}
+
+<div class="container py-4">
+    <h2 class="text-center mb-4 text-primary">🛒 Your Cart</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if cartitems %}
+        <div class="row g-4">
+            {% for item in cartitems %}
+            <div class="col-md-4 d-flex align-items-stretch">
+                <div class="card shadow-lg border-0 rounded-4 w-100 h-100 d-flex flex-column">
+
+                    <div class="image-container" style="height: 250px; overflow: hidden;">
+                        <img src="{{ item.product.image.url }}" class="card-img-top rounded-top-4 w-100 h-100 object-fit-cover" alt="{{ item.product.title }}">
+                    </div>
+
+                    <div class="card-body text-center flex-grow-1 d-flex flex-column justify-content-center">
+                        <h5 class="card-title text-dark">{{ item.product.title }}</h5>
+                        <p class="card-text text-success fw-bold">₹{{ item.product.price }}</p>
+
+                        <div class="d-flex justify-content-center align-items-center mt-2">
+                            <a href="{% url 'cart-decrease' item.pk %}" class="btn btn-warning btn-sm me-2">-</a>
+                            <span class="px-3">{{ item.quantity }}</span>
+                            <a href="{% url 'cart-increase' item.pk %}" class="btn btn-success btn-sm ms-2">+</a>
+                        </div>
+
+                        <!-- <p class="mt-2">Total: ₹{{ item.total }}</p> -->
+                    </div>
+
+                    <div class="card-footer mt-auto text-center">
+                        <a href="{% url 'remove-from-cart' item.pk %}" class="btn btn-danger btn-sm">Remove</a>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center text-muted mt-4">
+            <p>No items in your cart yet.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
